@@ -3,11 +3,11 @@ name: Label PRs with merge conflicts
 on:
   # So that PRs touching the same files as the push are updated.
   push:
-  # So that the `dirtyLabel` is removed if conflicts are resolved.
-  # We recommend `pull_request_target` so that github secrets are available.
-  # In `pull_request` we wouldn't be able to change labels of fork PRs.
-  pull_request_target:
-    types: [synchronize]
+  # Recheck after PR CI using this default-branch workflow and its token.
+  # No PR code or artifacts are executed by the labeling job.
+  workflow_run:
+    workflows: ["Node.js CI"]
+    types: [completed]
 
 permissions:
   pull-requests: write

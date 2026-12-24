@@ -106,6 +106,10 @@ describe('server_info (rippled)', function () {
 
       assert.equal(typeof response.result.info.time, 'string')
       assert.equal(typeof response.result.info.uptime, 'number')
+      // Disk latency varies between requests; validate its shape and range.
+      assert.isNumber(response.result.info.io_latency_ms)
+      assert.isTrue(Number.isFinite(response.result.info.io_latency_ms))
+      assert.isAtLeast(response.result.info.io_latency_ms, 0)
       assert.equal(typeof response.result.info.complete_ledgers, 'string')
       assert.equal(typeof response.result.info.hostid, 'string')
       assert.equal(typeof response.result.info.pubkey_node, 'string')
@@ -114,6 +118,7 @@ describe('server_info (rippled)', function () {
         'string',
       )
       const removeKeys = [
+        'io_latency_ms',
         'time',
         'uptime',
         'complete_ledgers',
