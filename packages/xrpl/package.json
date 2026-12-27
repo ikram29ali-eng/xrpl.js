@@ -35,7 +35,7 @@
     "ripple-keypairs": "^3.1.0"
   },
   "devDependencies": {
-    "@types/node": "^18.18.38",
+    "@types/node": "^26.6.11",
     "eventemitter3": "^5.0.4",
     "https-proxy-agent": "^9.1.0",
     "karma": "^6.4.1",
